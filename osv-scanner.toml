@@ -2,21 +2,21 @@
 # Revisit whenever upstream dependency ranges move (bot update PRs).
 
 [[IgnoredVulns]]
-id = "GHSA-mh99-v99m-4gvg"
-reason = "brace-expansion 2.x transitive of build tooling; fixed major (5.x) is outside parent range. Build-time only, no untrusted input (reviewed 2026-07-31)"
-
-[[IgnoredVulns]]
 id = "GHSA-g7r4-m6w7-qqqr"
 reason = "esbuild 0.27 pinned by framework toolchain; fix is 0.28 outside parent range. Severity 2.5, local dev builds only (reviewed 2026-07-31)"
-
-[[IgnoredVulns]]
-id = "GHSA-86w9-cpqp-85rv"
-reason = "node-forge 1.4.0 RSA PKCS#1 v1.5 signature verification flaw. osv.dev lists last_affected 1.4.0 with no fixed release and npm latest is still 1.4.0 (verified 2026-10-22). Reached only via listhen (dev server self-signed certs); not part of the production bundle. Remove once upstream ships a fix"
 
 [[IgnoredVulns]]
 id = "GHSA-vjh5-4x84-xrqp"
 reason = "Route rules case-mismatch skip in nuxt / @nuxt/nitro-server. Fixed version 4.6.2 is installed; the advisory's 3.x range has no fixed event (open range) so 4.6.2 is a false match (verified against osv.dev API 2026-10-22). Remove once the advisory range is corrected"
 
 [[IgnoredVulns]]
-id = "GHSA-gcqx-w48m-w2h4"
-reason = "deepmerge 4.3.1 prototype poisoning (CVSS 5.3). Only exploitable when merging attacker-controlled objects. No fixed release exists: npm dist-tags.latest is still 4.3.1 (verified against registry.npmjs.org on 2026-11-04). Reached only through @rollup/plugin-node-resolve@16.0.3 at build time (bun.lock lists that single requirer; zero references in app/, server/ and shared/ - verified 2026-11-04). Absent from the shipped output as well (scanned all 54 files under dist/, zero hits - verified 2026-11-04). Drop this entry once a fixed release lands."
+id = "GHSA-96x6-fvhx-49hg"
+reason = "nuxt / @nuxt/nitro-server unhandled SSR error exposure. Fixed in 4.6.4 for the 4.x line and 4.7.1 is installed. The advisory's 3.x range has no fixed event, so it also matches 4.7.1 (osv.dev API lists it as < 4.0.0 - verified 2026-12-29). Drop this entry once the advisory range is corrected."
+
+[[IgnoredVulns]]
+id = "GHSA-f3x9-2chm-73c8"
+reason = "nuxt / @nuxt/nitro-server encoded-slash route rules bypass. Fixed in 4.6.4 for the 4.x line and 4.7.1 is installed. The advisory's 3.x range has no fixed event, so it also matches 4.7.1 (osv.dev API lists it as < 4.0.0 - verified 2026-12-29). Drop this entry once the advisory range is corrected."
+
+[[IgnoredVulns]]
+id = "GHSA-hf59-9xwc-2g4p"
+reason = "nuxt / @nuxt/nitro-server colliding island props. Fixed in 4.6.4 for the 4.x line and 4.7.1 is installed. The advisory's 3.x range has no fixed event, so it also matches 4.7.1 (osv.dev API lists it as < 4.0.0 - verified 2026-12-29). Drop this entry once the advisory range is corrected."
