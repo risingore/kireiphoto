@@ -57,7 +57,7 @@ demo = gr.Interface(
     outputs=gr.Image(type="pil", label="高画質化", format="png"),
     title="kirei photo AI",
     description="Real-ESRGANによる画像超解像（4x）",
-    allow_flagging="never",
+    flagging_mode="never",
 )
 
 demo.launch()
