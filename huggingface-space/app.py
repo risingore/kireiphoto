@@ -58,6 +58,7 @@ demo = gr.Interface(
     title="kirei photo AI",
     description="Real-ESRGANによる画像超解像（4x）",
     flagging_mode="never",
+    api_name="predict",
 )
 
 demo.launch()
